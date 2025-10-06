@@ -1,0 +1,112 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    display: grid;
+    grid-template-areas: 
+        "header"
+        "nav"
+        "content"
+        "footer";
+    grid-template-rows: auto auto 1fr auto;
+    min-height: 100vh;
+    gap: 1rem;
+    background-color: #fdfdfd;
+}
+
+/* Header */
+header {
+    grid-area: header;
+    padding: 1rem 2rem;
+    text-align: center;
+    background-color: #fffae6;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+header h2 {
+    font-size: 1.2rem;
+    color: #555;
+}
+
+/* Nav */
+nav {
+    grid-area: nav;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1rem 2rem;
+    background-color: #fcffcc;
+}
+
+nav p {
+    cursor: pointer;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav p:hover {
+    color: #e67e22;
+}
+
+/* Main layout con grid */
+main {
+    grid-area: content;
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* section + aside */
+    gap: 2rem;
+    padding: 2rem;
+}
+
+/* Section con sub-grid */
+section {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    align-items: center;
+}
+
+section img {
+    width: 120px;
+    border-radius: 12px;
+}
+
+/* Aside */
+aside {
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+/* Footer */
+footer {
+    grid-area: footer;
+    padding: 1rem 2rem;
+    background-color: #222;
+    color: #fff;
+}
+
+footer .footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+footer a {
+    color: #fff;
+    text-decoration: none;
+    margin-right: 1rem;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
